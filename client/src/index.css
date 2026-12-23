@@ -25,22 +25,18 @@ body {
 /* ==================================================
    2. VARIABLES (Identical to V1)
    ================================================== */
-:root {
-    --bg-primary: #10111c;
-    --bg-header: #0e0e19;
-    --bg-hero: #201c35;
-    --bg-card: #191a28;
-    --border: #343347;
-    --text-primary: #f6f4ff;
-    --text-secondary: #b9b7cb;
-    --accent: #b39aff;
-    --accent-hover: #c7b6ff;
-    --accent-solid: #7141d5;
-    --accent-solid-hover: #8053e0;
-    --nav-active-bg: #312640;
-    --gold: #e6c98e;
-    --font-stack: Inter, 'Segoe UI', Roboto, Arial, sans-serif;
-    color-scheme: dark;
+:root{
+    --bg-primary:#f7f5ee;--bg-header:#f7f5ee;--bg-hero:#eeeae0;--bg-card:#fffdf7;--bg-soft:#e9e7dc;
+    --border:#cecfc2;--text-primary:#232923;--text-secondary:#555e55;
+    --accent:#315e4d;--accent-hover:#244d3e;--accent-solid:#315e4d;--accent-solid-hover:#244d3e;--nav-active-bg:#e1eae0;--gold:#805b2a;
+    --success:#286649;--success-bg:#e0eee3;--danger:#a03236;--danger-bg:#f9e4e3;--warning:#805b2a;--warning-bg:#f4ead6;--expert:#64508e;--expert-bg:#ece6f5;
+    --font-stack:Arial,'Segoe UI',sans-serif;color-scheme:light
+}
+:root[data-theme="dark"]{
+    --bg-primary:#191c19;--bg-header:#191c19;--bg-hero:#232923;--bg-card:#222823;--bg-soft:#2c352e;
+    --border:#485347;--text-primary:#f2efe6;--text-secondary:#b7c1b5;--accent:#a4d2b4;--accent-hover:#c1e3ca;
+    --accent-solid:#37644e;--accent-solid-hover:#46775d;--nav-active-bg:#304538;--gold:#e9c58b;
+    --success:#a4dfb8;--success-bg:#263e2d;--danger:#ffb3b3;--danger-bg:#41292a;--warning:#e9c58b;--warning-bg:#3d3323;--expert:#d2bdfb;--expert-bg:#3a304a;color-scheme:dark
 }
 
 /* ==================================================
@@ -239,6 +235,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .skip-link{position:fixed;top:10px;left:12px;z-index:200;background:var(--accent-solid);color:#fff;font-weight:700;padding:12px 17px;border-radius:9px;text-decoration:none;transform:translateY(-150%)}
 .skip-link:focus{transform:translateY(0)}
 main:focus{outline:none}
-.route-status{padding-top:64px;padding-bottom:64px;text-align:center;max-width:700px}.route-status h1{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.035em;line-height:1.2;margin:9px 0}.route-status p{color:var(--text-secondary);margin-bottom:18px}.route-status .route-kicker{color:var(--gold);font-size:11px;font-weight:750;letter-spacing:.14em;margin-bottom:7px}.route-loading-mark,.route-empty-mark{display:grid;place-items:center;width:65px;height:65px;margin:0 auto 20px;border:1px solid #685381;background:#261f38;border-radius:17px;color:var(--gold);font-size:40px;font-family:Georgia,serif}.route-loading-mark{animation:route-pulse 1.2s ease-in-out infinite alternate}.route-skeleton{height:7px;border-radius:8px;max-width:200px;margin:18px auto 0;background:linear-gradient(90deg,#28243b,var(--accent),#28243b);background-size:200% 100%;animation:route-pulse 1.2s ease-in-out infinite alternate}.route-link{display:inline-block;color:var(--accent);font-weight:600;text-decoration:none;margin:0 12px}.table-scroll{max-width:100%;overflow-x:auto}.badge{display:inline-block}.badge-easy{color:#9ce3b5;background:#243b2d}.badge-medium{color:#f4c67c;background:#3a2e20}.badge-hard{color:#ffaaaa;background:#3d292e}.badge-expert{color:#c7b6ff;background:#332743}.feedback-correct{color:#9ce3b5}.feedback-incorrect{color:#ffaaaa}.feedback-warning{color:#f4c67c}
+.route-status{padding-top:64px;padding-bottom:64px;text-align:center;max-width:700px}.route-status h1{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.035em;line-height:1.2;margin:9px 0}.route-status p{color:var(--text-secondary);margin-bottom:18px}.route-status .route-kicker{color:var(--gold);font-size:11px;font-weight:750;letter-spacing:.14em;margin-bottom:7px}.route-loading-mark,.route-empty-mark{display:grid;place-items:center;width:65px;height:65px;margin:0 auto 20px;border:1px solid var(--border);background:var(--bg-soft);border-radius:17px;color:var(--gold);font-size:40px;font-family:Georgia,serif}.route-loading-mark{animation:route-pulse 1.2s ease-in-out infinite alternate}.route-skeleton{height:7px;border-radius:8px;max-width:200px;margin:18px auto 0;background:var(--bg-soft);background-size:200% 100%;animation:route-pulse 1.2s ease-in-out infinite alternate}.route-link{display:inline-block;color:var(--accent);font-weight:600;text-decoration:none;margin:0 12px}.table-scroll{max-width:100%;overflow-x:auto}.badge{display:inline-block}.badge-easy{color:#9ce3b5;background:#243b2d}.badge-medium{color:#f4c67c;background:#3a2e20}.badge-hard{color:#ffaaaa;background:#3d292e}.badge-expert{color:#c7b6ff;background:#332743}.feedback-correct{color:#9ce3b5}.feedback-incorrect{color:#ffaaaa}.feedback-warning{color:#f4c67c}
 @keyframes route-pulse{from{opacity:.55}to{opacity:1}}
 @media(max-width:600px){.route-status{padding-top:42px;padding-bottom:42px}.route-status .btn{min-height:44px}.table-scroll{overscroll-behavior-x:contain}.data-table th,.data-table td{padding:11px 10px}}
+
+/* Notebook design system: restrained type, flat surfaces, and semantic contrast. */
+.btn{border-radius:5px;transition:background-color .15s,color .15s;min-height:44px}.btn:hover{transform:none}.btn-secondary:hover{background:var(--nav-active-bg)}.btn:disabled{background:var(--bg-soft);color:var(--text-secondary);border-color:var(--border);opacity:.72}.btn-danger{background:#a03236;color:#fff}.btn-danger:hover{background:#87272c}
+select,input[type=text],input[type=email],input[type=password]{border-radius:5px;background:var(--bg-card)}select:focus,input:focus{box-shadow:0 0 0 2px var(--nav-active-bg)}
+.data-table th,.data-table tr:hover td{background:var(--bg-soft)}.badge{border-radius:4px;text-transform:none}.badge-easy{color:var(--success);background:var(--success-bg)}.badge-medium{color:var(--warning);background:var(--warning-bg)}.badge-hard{color:var(--danger);background:var(--danger-bg)}.badge-expert{color:var(--expert);background:var(--expert-bg)}
+.feedback-correct{color:var(--success)}.feedback-incorrect{color:var(--danger)}.feedback-warning{color:var(--warning)}
+.game-kicker,.rank-kicker,.player-kicker,.admin-kicker,.auth-kicker{letter-spacing:.045em!important;text-transform:none!important;font-size:12px!important;font-weight:600!important}
+.game-page-heading h1,.arena-heading h1,.rank-heading h1,.admin-header h1,.auth-header h1,.completion-hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:400!important;letter-spacing:-.035em!important}

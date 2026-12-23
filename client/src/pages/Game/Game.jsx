@@ -459,7 +459,7 @@ export function Game() {
       {step === 'setup' && (
         <>
           <div className="game-page-heading">
-            <div><p className="game-kicker">01 / YOUR CHALLENGE</p><h1>Choose your challenge<span>.</span></h1><p>Every great answer begins with a question. Make this one yours.</p></div>
+            <div><p className="game-kicker">Set up your game</p><h1>Choose a challenge</h1><p>Pick a mode, category and difficulty.</p></div>
             <span className="game-mode-note">{isAuthenticated ? 'PLAYER MODE' : 'GUEST PRACTICE'}</span>
           </div>
           <div className="setup-layout">
@@ -468,10 +468,10 @@ export function Game() {
                 <div className="section-step"><span>01</span><h2 id="mode-title">Pick a mode</h2></div>
                 <div className="mode-cards">
                   <button type="button" aria-pressed={gameMode === 'classic'} className={'mode-card ' + (gameMode === 'classic' ? 'selected' : '')} onClick={() => setGameMode('classic')}>
-                    <span className="mode-symbol" aria-hidden="true">◇</span><strong>Classic riddles</strong><span>Curated puzzles for the timeless solver.</span><span className="select-marker" aria-hidden="true">{gameMode === 'classic' ? '✓' : ''}</span>
+                    <span className="mode-symbol" aria-hidden="true">◇</span><strong>Classic riddles</strong><span>Play from the riddle collection.</span><span className="select-marker" aria-hidden="true">{gameMode === 'classic' ? '✓' : ''}</span>
                   </button>
                   <button type="button" aria-pressed={gameMode === 'ai'} className={'mode-card ' + (gameMode === 'ai' ? 'selected' : '')} onClick={() => setGameMode('ai')}>
-                    <span className="mode-symbol gold-symbol" aria-hidden="true">✦</span><strong>AI-generated riddles</strong><span>Fresh questions on a theme of your choice.</span><span className="select-marker" aria-hidden="true">{gameMode === 'ai' ? '✓' : ''}</span>
+                    <span className="mode-symbol gold-symbol" aria-hidden="true">✦</span><strong>AI-generated riddles</strong><span>Generate riddles on a topic you choose.</span><span className="select-marker" aria-hidden="true">{gameMode === 'ai' ? '✓' : ''}</span>
                   </button>
                 </div>
                 {guestAI && <p className="setup-notice">AI generation requires an account. <Link to="/login">Sign in</Link> or choose Classic to practise as a guest.</p>}
@@ -494,7 +494,7 @@ export function Game() {
               </section>
             </div>
             <aside className="setup-summary" aria-label="Challenge summary">
-              <div className="summary-emblem" aria-hidden="true">◇</div><p className="game-kicker">YOUR NEXT QUEST</p><h2>Ready to think?</h2>
+              <div className="summary-emblem" aria-hidden="true">◇</div><p className="game-kicker">Game summary</p><h2>Your game</h2>
               <dl><div><dt>Mode</dt><dd>{gameMode === 'ai' ? 'AI-generated' : 'Classic'}</dd></div><div><dt>Category</dt><dd>{category}</dd></div><div><dt>Difficulty</dt><dd>{difficulty}</dd></div><div><dt>Base points</dt><dd>{selectedDifficulty[1]} / solve</dd></div><div><dt>Attempts</dt><dd>3 / riddle</dd></div></dl>
               <p className="summary-help">Solve riddles, build a streak and use hints wisely.</p>
               {guestAI ? <><Link to="/login" className="btn game-primary">Sign in to use AI <span aria-hidden="true">→</span></Link><button className="plain-game-btn" type="button" onClick={()=>setGameMode('classic')}>Play classic as a guest</button></> : <button type="button" onClick={handleStartGame} className="btn game-primary" disabled={loading}>{loading ? 'Preparing your challenge…' : 'Start challenge'}<span aria-hidden="true">→</span></button>}
@@ -509,7 +509,7 @@ export function Game() {
       {step === 'play' && (
         <>
           <div className="arena-heading">
-            <div><p className="game-kicker">THE PUZZLE ARENA</p><h1>Riddle {currentIndex + 1}<span> / {riddles.length}</span></h1><p>{sessionSource} · {currentRiddle.difficulty || difficulty}</p></div>
+            <div><p className="game-kicker">In progress</p><h1>Riddle {currentIndex + 1}<span> / {riddles.length}</span></h1><p>{sessionSource} · {currentRiddle.difficulty || difficulty}</p></div>
             <button className="plain-game-btn" type="button" disabled={busy} onClick={()=>setShowExitConfirm(!showExitConfirm)} aria-expanded={showExitConfirm}>Exit challenge</button>
           </div>
           {showExitConfirm && <div className="exit-warning" role="alert"><div><strong>Leave this challenge?</strong><p>Your unfinished game will not be saved.</p></div><div><button type="button" className="btn btn-secondary" onClick={()=>setShowExitConfirm(false)}>Keep playing</button><button type="button" className="btn" onClick={()=>{setStep('setup');setShowExitConfirm(false);setShowChat(false);}}>Exit</button></div></div>}
@@ -529,21 +529,21 @@ export function Game() {
               </div>
             </section>
             <aside className="help-panel" aria-label="Riddle help">
-              <div className="panel-heading"><span aria-hidden="true">✦</span><div><p className="game-kicker">NEED A NUDGE?</p><h2>Hints</h2></div></div>
+              <div className="panel-heading"><h2>Hints</h2></div>
               <p className="section-helper">Unlock progressively clearer clues. Each hint level reduces earned points by 15%.</p>
               <div className="hint-steps">{HINT_NAMES.map((name,i)=><div key={name} className={'hint-step '+(hintLevel>i?'unlocked':'')}><span className="hint-number">{hintLevel>i?'✓':i+1}</span><div><strong>{name}</strong><small>{(i+1)*15}% total deduction</small></div></div>)}</div>
               <button className="btn btn-secondary hint-action" type="button" disabled={hintLevel>=3 || isAnswered || hintLoading || answering} onClick={handleRequestProgressiveHint}>{hintLoading?'Loading hint…':hintLevel>=3?'All hints unlocked':'Unlock hint '+(hintLevel+1)}</button>
               {unlockedHints.length>0&&<div className="hint-list">{unlockedHints.map(h=><div className="hint-box" key={h.level}><strong>Hint {h.level}</strong><p>{h.text}</p></div>)}</div>}
               <div className="companion-launch"><p className="game-kicker">AI COMPANION</p><p>Explore clues without revealing the answer.</p>{isAuthenticated?<button type="button" className="btn btn-secondary" onClick={()=>setShowChat(!showChat)} aria-expanded={showChat} aria-controls="companion-panel">{showChat?'Hide companion':'Ask AI companion'}</button>:<Link className="plain-game-btn" to="/login">Sign in to unlock →</Link>}</div>
             </aside>
-            {showChat&&isAuthenticated&&<section id="companion-panel" className="companion-panel" aria-label="AI riddle companion"><div className="companion-header"><div><p className="game-kicker">AI COMPANION</p><h2>Let's think together.</h2></div><button type="button" className="plain-game-btn" aria-label="Close companion" onClick={()=>setShowChat(false)}>Close ×</button></div><div className="chat-messages" role="log" aria-live="polite"><div className="chat-bubble chat-ai">Ask about a clue, a tricky word or the context. I won't spoil the solution.</div>{chatMessages.map((msg,idx)=><div key={idx} className={'chat-bubble '+(msg.role==='user'?'chat-user':'chat-ai')}>{msg.text}</div>)}{chatLoading&&<div className="chat-bubble chat-ai">Thinking…</div>}</div><form onSubmit={handleSendChatMessage} className="chat-input-bar"><label className="sr-only" htmlFor="companion-message">Ask about a clue</label><input id="companion-message" type="text" value={chatInput} onChange={e=>setChatInput(e.target.value)} placeholder="Ask about a clue…" disabled={chatLoading} maxLength={200}/><button type="submit" className="btn" disabled={chatLoading||!chatInput.trim()}>Send</button></form></section>}
+            {showChat&&isAuthenticated&&<section id="companion-panel" className="companion-panel" aria-label="AI riddle companion"><div className="companion-header"><div><p className="game-kicker">AI COMPANION</p><h2>Ask for a clue</h2></div><button type="button" className="plain-game-btn" aria-label="Close companion" onClick={()=>setShowChat(false)}>Close ×</button></div><div className="chat-messages" role="log" aria-live="polite"><div className="chat-bubble chat-ai">Ask about a clue, a tricky word or the context. I won't spoil the solution.</div>{chatMessages.map((msg,idx)=><div key={idx} className={'chat-bubble '+(msg.role==='user'?'chat-user':'chat-ai')}>{msg.text}</div>)}{chatLoading&&<div className="chat-bubble chat-ai">Thinking…</div>}</div><form onSubmit={handleSendChatMessage} className="chat-input-bar"><label className="sr-only" htmlFor="companion-message">Ask about a clue</label><input id="companion-message" type="text" value={chatInput} onChange={e=>setChatInput(e.target.value)} placeholder="Ask about a clue…" disabled={chatLoading} maxLength={200}/><button type="submit" className="btn" disabled={chatLoading||!chatInput.trim()}>Send</button></form></section>}
           </div>
         </>
       )}
 
       {step === 'completion' && (
         <div className="completion-wrap">
-          <section className="completion-hero"><p className="game-kicker">CHALLENGE COMPLETE</p><h1>Curiosity rewarded<span>.</span></h1><p>{riddlesSolved===riddles.length?'Excellent work. You solved every riddle.':'Every riddle is a chance to learn something new.'}</p><div className="result-score"><span>YOUR SCORE</span><strong>{score}</strong><small>POINTS</small></div><p className="result-mode">{sessionSource} · {category} · {difficulty}</p><div className="result-stats"><div><span>ACCURACY</span><strong>{accuracy}%</strong></div><div><span>SOLVED</span><strong>{riddlesSolved}/{riddles.length}</strong></div><div><span>MAX STREAK</span><strong>×{maxStreak}</strong></div><div><span>TIME</span><strong>{formatTime(sessionSeconds)}</strong></div><div><span>HINTS</span><strong>{hintsUsedTotal}</strong></div></div>
+          <section className="completion-hero"><p className="game-kicker">CHALLENGE COMPLETE</p><h1>Your results</h1><p>{riddlesSolved===riddles.length?'Excellent work. You solved every riddle.':'See your answers below and try again when you're ready.'}</p><div className="result-score"><span>YOUR SCORE</span><strong>{score}</strong><small>POINTS</small></div><p className="result-mode">{sessionSource} · {category} · {difficulty}</p><div className="result-stats"><div><span>ACCURACY</span><strong>{accuracy}%</strong></div><div><span>SOLVED</span><strong>{riddlesSolved}/{riddles.length}</strong></div><div><span>MAX STREAK</span><strong>×{maxStreak}</strong></div><div><span>TIME</span><strong>{formatTime(sessionSeconds)}</strong></div><div><span>HINTS</span><strong>{hintsUsedTotal}</strong></div></div>
           {!isAuthenticated&&<p className="result-notice">This guest score isn't saved. <Link to="/register">Create an account</Link> to keep future progress.</p>}{isAuthenticated&&resultSaveStatus==='saving'&&<p role="status" className="result-notice">Saving your result…</p>}{isAuthenticated&&resultSaveStatus==='saved'&&<p role="status" className="result-notice">Your result has been saved.</p>}{isAuthenticated&&resultSaveStatus==='error'&&<p role="alert" className="result-notice">Your result couldn't be saved. Your score is still shown here.</p>}
           <div className="result-actions"><button type="button" className="btn" disabled={resultSaveStatus==='saving'} onClick={()=>setStep('setup')}>Play again →</button><Link to="/leaderboard" className="btn btn-secondary">Leaderboard</Link></div></section>
           {newAchievements.length>0&&<section className="result-panel"><p className="game-kicker">MILESTONE REACHED</p><h2>Achievements unlocked</h2><div className="achievement-badge-list">{newAchievements.map((ach,idx)=><div className="achievement-chip" key={ach.id||idx}><span aria-hidden="true">{ach.icon}</span><div><strong>{ach.name}</strong><p>{ach.description}</p></div></div>)}</div></section>}

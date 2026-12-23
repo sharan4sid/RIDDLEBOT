@@ -1,5 +1,6 @@
 import React, { Component, Suspense, lazy, useEffect, useRef } from 'react';
-import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { Header } from './components/Header';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -9,7 +10,6 @@ const Game=lazy(()=>import('./pages/Game/Game').then(m=>({default:m.Game})));
 const Login=lazy(()=>import('./pages/Auth/Login').then(m=>({default:m.Login})));
 const Register=lazy(()=>import('./pages/Auth/Register').then(m=>({default:m.Register})));
 const ForgotPassword=lazy(()=>import('./pages/Auth/ForgotPassword').then(m=>({default:m.ForgotPassword})));
-const Dashboard=lazy(()=>import('./pages/Dashboard/Dashboard').then(m=>({default:m.Dashboard})));
 const Leaderboard=lazy(()=>import('./pages/Leaderboard/Leaderboard').then(m=>({default:m.Leaderboard})));
 const Profile=lazy(()=>import('./pages/Profile/Profile').then(m=>({default:m.Profile})));
 const AdminDashboard=lazy(()=>import('./pages/Admin/AdminDashboard').then(m=>({default:m.AdminDashboard})));
@@ -59,7 +59,7 @@ function RoutedApp(){
           <Route path="/register" element={<Register/>}/>
           <Route path="/forgot-password" element={<ForgotPassword/>}/>
           <Route path="/leaderboard" element={<Leaderboard/>}/>
-          <Route path="/dashboard" element={<ProtectedRoute><Dashboard/></ProtectedRoute>}/>
+          <Route path="/dashboard" element={<Navigate to="/profile" replace/>}/>
           <Route path="/profile" element={<ProtectedRoute><Profile/></ProtectedRoute>}/>
           <Route path="/admin" element={<ProtectedRoute requireAdmin={true}><AdminDashboard/></ProtectedRoute>}/>
           <Route path="*" element={<NotFound/>}/>
@@ -68,5 +68,5 @@ function RoutedApp(){
     </main>
   </>;
 }
-export function App(){return <AuthProvider><BrowserRouter><RoutedApp/></BrowserRouter></AuthProvider>;}
+export function App(){return <ThemeProvider><AuthProvider><BrowserRouter><RoutedApp/></BrowserRouter></AuthProvider></ThemeProvider>;}
 export default App;
