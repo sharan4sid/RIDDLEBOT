@@ -1,83 +1,85 @@
-// client/src/pages/Home/Home.jsx
-
-import React from 'react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { BrandMark } from '../../components/Header';
 import './Home.css';
 
+const features = [
+  { number: '01', title: 'Classic collection', label: 'CURATED RIDDLES', description: 'Discover wordplay, logic and timeless puzzles from a curated collection.', icon: 'classic', to: '/game?mode=classic', action: 'Start solving' },
+  { number: '02', title: 'AI challenges', label: 'YOUR OWN THEME', description: 'Choose a topic and difficulty. Sign in to explore personalised, generated riddles.', icon: 'spark', to: '/game?mode=ai', action: 'Explore challenges' },
+  { number: '03', title: 'Climb the ranks', label: 'COMPETE & IMPROVE', description: 'Build streaks, earn points and see where you stand among other solvers.', icon: 'trophy', to: '/leaderboard', action: 'View leaderboard' },
+];
+function FeatureIcon({ type }) {
+  return <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {type === 'classic' && <><path d="m12 3 9 9-9 9-9-9 9-9Z"/><path d="m12 8 4 4-4 4-4-4 4-4Z"/></>}
+    {type === 'spark' && <><path d="M12 3 14.6 9.4 21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3Z"/><path d="M19 3v4M17 5h4"/></>}
+    {type === 'trophy' && <><path d="M8 4h8v7a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 15v5M8 20h8"/></>}
+  </svg>;
+}
 export function Home() {
+  const [revealed, setRevealed] = useState(false);
   return (
-    <div class="container">
-      <div class="hero">
-        <h1 class="hero-title">
-          <span class="hero-icon" aria-hidden="true">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
-              <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
-              <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
-            </svg>
-          </span>
-          Welcome to prahelikā!
-        </h1>
-        <p class="hero-subtitle">Your journey into the world of riddles begins here.</p>
-        <p class="hero-description">Explore the fascinating world of riddles! Learn about different types, sharpen your solving skills, and discover their rich history, especially within Indian culture. Get ready to challenge your mind!</p>
-      </div>
-
-      <div class="info-grid">
-        <article class="info-card">
-          <div class="card-header">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 0-.253 1.02l.363 1.246c.253.87-.143 1.905-.895 2.657-.962.96-2.278 1.16-3.23.407l-1.05-.826a.976.976 0 0 0-1.376.154l-.763.953c-.672.84-1.69 1.157-2.604.83l-1.376-.492a.978.978 0 0 0-1.07.252l-1.442 1.442c-.566.566-1.282.849-1.998.849s-1.432-.283-1.998-.849c-1.1-1.1-1.1-2.896 0-3.996l1.442-1.442a.978.978 0 0 0 .252-1.07l-.492-1.376c-.327-.914-.01-1.932.83-2.604l.953-.763a.976.976 0 0 0 .154-1.376l-.826-1.05c-.754-.952-.553-2.268.407-3.23.751-.752 1.786-1.148 2.657-.895l1.246.363a.98.98 0 0 0 1.02-.253l1.611-1.611c.47-.47 1.087-.706 1.704-.706s1.233.235 1.704.706l1.568 1.568c.23.23.556.338.878.289.923-.14 1.838.214 2.506.883.74.74 1.045 1.802.798 2.755Z"/>
-              </svg>
-            </span>
-            <h2 class="card-title">Types of Riddles</h2>
+    <div className="home-shell">
+      <section className="landing-hero" aria-labelledby="home-title">
+        <div className="hero-copy">
+          <div className="landing-kicker"><span className="kicker-pip" /> THE ART OF THINKING</div>
+          <h1 id="home-title">Think deeper.<br /><em>Solve smarter.</em></h1>
+          <p className="hero-lead">Welcome to Prahelikā, an arena for curious minds. Test your wit with classic riddles, explore AI-powered challenges, and turn every answer into a new discovery.</p>
+          <div className="hero-actions">
+            <Link className="btn hero-primary" to="/game">Play now <span aria-hidden="true">→</span></Link>
+            <Link className="hero-secondary" to="/leaderboard">View leaderboard <span aria-hidden="true">↗</span></Link>
           </div>
-          <p class="card-description">Riddles challenge us in various ways:</p>
-          <ul class="card-list">
-            <li><strong>Enigmas:</strong> Metaphorical or allegorical (e.g., "What has an eye, but cannot see?" - A needle).</li>
-            <li><strong>Conundrums:</strong> Rely on puns/wordplay (e.g., "What kind of band never plays music?" - A rubber band).</li>
-            <li><strong>Logic Puzzles:</strong> Require deductive reasoning (e.g., River crossing puzzles).</li>
-          </ul>
-        </article>
-
-        <article class="info-card">
-          <div class="card-header">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
-                <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
-                <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
-              </svg>
-            </span>
-            <h2 class="card-title">Think Like a Solver</h2>
+          <p className="hero-note"><span aria-hidden="true">✦</span> Start as a guest. Sign in to keep your progress.</p>
+        </div>
+        <div className="hero-demo">
+          <div className="demo-orbit orbit-one" aria-hidden="true" />
+          <div className="demo-orbit orbit-two" aria-hidden="true" />
+          <div className="demo-card">
+            <div className="demo-top"><span><span className="demo-dot" /> QUICK WARM-UP</span><span className="demo-level">EASY</span></div>
+            <div className="demo-medallion" aria-hidden="true">
+              <div className="medallion-inner"><span>?</span></div>
+            </div>
+            <p className="demo-question">I have keys, but no locks. I have space, but no room. What am I?</p>
+            <button type="button" className="reveal-btn" aria-expanded={revealed} aria-controls="demo-answer" onClick={() => setRevealed(!revealed)}>
+              {revealed ? 'Hide answer' : 'Reveal answer'} <span aria-hidden="true">{revealed ? '−' : '+'}</span>
+            </button>
+            <div id="demo-answer" className="demo-answer" hidden={!revealed}><strong>A keyboard.</strong> Look for the double meaning of “keys” and “space”.</div>
           </div>
-          <p class="card-description">Develop your riddle-solving skills:</p>
-          <ul class="card-list">
-            <li><strong>Read Carefully:</strong> Every word counts.</li>
-            <li><strong>Look for Double Meanings:</strong> Wordplay is common.</li>
-            <li><strong>Think Metaphorically:</strong> Don't always be literal.</li>
-            <li><strong>Eliminate Possibilities:</strong> Rule out what doesn't fit.</li>
-          </ul>
-        </article>
-
-        <article class="info-card">
-          <div class="card-header">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                <path d="M3 3v5h5"/>
-                <path d="M12 7v5l4 2"/>
-              </svg>
-            </span>
-            <h2 class="card-title">Riddles in Indian History</h2>
-          </div>
-          <p class="card-description">Riddles (Prahelikā) have a rich tradition in India:</p>
-          <ul class="card-list">
-            <li><strong>Ancient Texts:</strong> Found in Vedas, Upanishads, and Puranas, often conveying philosophical ideas.</li>
-            <li><strong>Epics:</strong> The Mahabharata features the famous "Yaksha Prashna," where Yudhishthira answers riddles.</li>
-            <li><strong>Folklore:</strong> Integral to tales like Vikram and Betal for wit and wisdom tests.</li>
-          </ul>
-        </article>
-      </div>
+          <div className="demo-caption">A little curiosity goes a long way.</div>
+        </div>
+      </section>
+      <section className="landing-section" aria-labelledby="challenge-title">
+        <div className="section-intro">
+          <div><p className="landing-kicker">CHOOSE YOUR CHALLENGE</p><h2 id="challenge-title">A new way to think.</h2></div>
+          <p>Pick a path and make your next move.</p>
+        </div>
+        <div className="feature-grid">
+          {features.map((feature) => (
+            <Link to={feature.to} className="feature-card" key={feature.number}>
+              <div className="feature-top"><span className="feature-icon"><FeatureIcon type={feature.icon} /></span><span className="feature-number">{feature.number}</span></div>
+              <p className="feature-label">{feature.label}</p>
+              <h3>{feature.title}</h3><p>{feature.description}</p>
+              <span className="feature-action">{feature.action} <span aria-hidden="true">↗</span></span>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="heritage-panel" aria-labelledby="heritage-title">
+        <div className="heritage-mark" aria-hidden="true">प्र</div>
+        <div><p className="landing-kicker">ROOTED IN CURIOSITY</p><h2 id="heritage-title">An old tradition. A new playground.</h2><p>Prahelikā is a Sanskrit word for a riddle. From the Yaksha Prashna to the stories of Vikram and Betal, puzzles have long invited us to think beyond the obvious. This platform brings that spirit into a modern experience.</p></div>
+      </section>
+      <section className="landing-section tips-section" aria-labelledby="tips-title">
+        <div className="section-intro"><div><p className="landing-kicker">THE SOLVER'S TOOLKIT</p><h2 id="tips-title">Think like a solver.</h2></div></div>
+        <div className="tips-grid">
+          <article><b>01</b><h3>Read closely</h3><p>Every word counts. Look for double meanings.</p></article>
+          <article><b>02</b><h3>Think differently</h3><p>Try metaphor, logic and a new perspective.</p></article>
+          <article><b>03</b><h3>Keep exploring</h3><p>Use progressive hints when you need a nudge.</p></article>
+        </div>
+      </section>
+      <footer className="home-footer">
+        <Link className="footer-brand" to="/"><BrandMark size={29} /><strong>prahelikā.</strong></Link>
+        <p>Built for curious minds.</p>
+        <nav aria-label="Footer navigation"><Link to="/game">Play</Link><Link to="/leaderboard">Leaderboard</Link><a href="https://github.com/sharan4sid/RIDDLEBOT" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav>
+      </footer>
     </div>
   );
 }

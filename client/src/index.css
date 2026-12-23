@@ -26,18 +26,21 @@ body {
    2. VARIABLES (Identical to V1)
    ================================================== */
 :root {
-    --bg-primary: #121217;
-    --bg-header: #211e30;
-    --bg-hero: #29263d;
-    --bg-card: #1e1e23;
-    --border: #30303a;
-    --text-primary: #f5f5f7;
-    --text-secondary: #b8b5c4;
-    --accent: #9b5cff;
-    --accent-hover: #a96bff;
-    --nav-active-bg: #32264a;
-    
+    --bg-primary: #10111c;
+    --bg-header: #0e0e19;
+    --bg-hero: #201c35;
+    --bg-card: #191a28;
+    --border: #343347;
+    --text-primary: #f6f4ff;
+    --text-secondary: #b9b7cb;
+    --accent: #b39aff;
+    --accent-hover: #c7b6ff;
+    --accent-solid: #7141d5;
+    --accent-solid-hover: #8053e0;
+    --nav-active-bg: #312640;
+    --gold: #e6c98e;
     --font-stack: Inter, 'Segoe UI', Roboto, Arial, sans-serif;
+    color-scheme: dark;
 }
 
 /* ==================================================
@@ -56,7 +59,7 @@ body {
 
 .container {
     width: 100%;
-    max-width: 1680px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 0 24px;
 }
@@ -96,8 +99,8 @@ select:focus, input:focus {
 }
 
 .btn {
-    background-color: var(--accent);
-    color: var(--text-primary);
+    background-color: var(--accent-solid);
+    color: #fff;
     border: none;
     border-radius: 8px;
     padding: 12px 24px;
@@ -113,8 +116,8 @@ select:focus, input:focus {
     text-decoration: none;
 }
 
-.btn:hover, .btn:focus {
-    background-color: var(--accent-hover);
+.btn:hover {
+    background-color: var(--accent-solid-hover);
     transform: translateY(-2px);
     outline: none;
 }
@@ -129,7 +132,7 @@ select:focus, input:focus {
     color: var(--accent);
 }
 
-.btn-secondary:hover, .btn-secondary:focus {
+.btn-secondary:hover {
     background-color: rgba(155, 92, 255, 0.1);
     color: var(--accent-hover);
 }
@@ -218,4 +221,16 @@ select:focus, input:focus {
     .container {
         padding: 0 16px;
     }
+}
+
+/* Keyboard focus and accessible interactive states */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+.btn:disabled { color: #a4a3b0; }
+.tab-btn.active, .mode-btn.active { background: var(--accent-solid); color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    .btn:hover { transform: none; }
 }

@@ -2,6 +2,7 @@
 // Version 3: AI-Powered Riddle Platform with Complete V1 & V2 Preservation
 
 import React, { useState, useEffect, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { api } from '../../api/api';
 import { useAuth } from '../../context/AuthContext';
 import './Game.css';
@@ -17,12 +18,13 @@ const FALLBACK_RIDDLES = [
 
 export function Game() {
   const { isAuthenticated } = useAuth();
+  const [searchParams] = useSearchParams();
 
   // Step: 'setup' | 'play' | 'completion'
   const [step, setStep] = useState('setup');
 
   // Game Mode: 'classic' | 'ai'
-  const [gameMode, setGameMode] = useState('ai');
+  const [gameMode, setGameMode] = useState(() => searchParams.get('mode') === 'classic' ? 'classic' : 'ai');
   const [category, setCategory] = useState('General Knowledge');
   const [difficulty, setDifficulty] = useState('Easy');
   const [topic, setTopic] = useState('');
