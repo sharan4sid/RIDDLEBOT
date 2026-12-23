@@ -1,83 +1,194 @@
-# prahelikā (Version 3) — AI-Powered Riddle Platform
+# Prahelikā — AI-powered riddle platform
 
-Prahelikā is a modern, intelligent full-stack riddle platform built with Node.js, Express, React (Vite), MongoDB, and Google's official Gemini Generative AI SDK (`@google/genai`).
+**A full-stack puzzle platform for curious minds.**
 
----
+Prahelikā (प्रहेलिका, Sanskrit for “riddle”) combines a curated collection of classic riddles with AI-assisted challenges, progressive hints, answer evaluation, and a player progression system.
 
-## 🌟 Version 3 Highlights
+[Play Prahelikā](https://riddlebot.vercel.app/) · [API health](https://prahelika-api.onrender.com/api/health) · [Source code](https://github.com/sharan4sid/RIDDLEBOT)
 
-1. **AI-Generated Riddles**:
-   - Generate original, solvable riddles dynamically on demand by Category, Difficulty (`Easy`, `Medium`, `Hard`, `Expert`), and optional custom Theme/Topic.
-   - Structured JSON validation ensuring questions never leak answers, and hints progress appropriately.
-2. **Progressive Hints (3 Levels)**:
-   - **Level 1**: Gentle nudge and metaphorical direction.
-   - **Level 2**: Specific clue narrowing down attributes and domain.
-   - **Level 3**: Strong direct clue approaching the solution without giving away the answer.
-3. **Intelligent Semantic Answer Evaluation**:
-   - Multi-tier answer evaluation: exact matches → accepted synonyms/alternatives → AI semantic equivalence check for phrasing variations.
-4. **Educational Explanations**:
-   - Post-solve explanations breaking down the reasoning and metaphorical clues.
-5. **Grounded Riddle AI Companion**:
-   - Contextual chat interface allowing players to ask questions about confusing clues, terms, or context. Strictly guarded against prompt injection and answer leakage.
-6. **Personalized Challenges**:
-   - Dynamic recommendation engine analyzing past win rates and streaks to suggest customized categories and difficulty levels.
-7. **Robust MongoDB Fallback**:
-   - Seamless offline/fallback mode using curated database riddles and deterministic regex/normalized matching whenever Gemini API is unreachable or rate-limited.
+## Features
 
----
+| Area | Capabilities |
+| --- | --- |
+| Classic play | Category and difficulty selection, curated riddles, guest practice |
+| AI challenges | Gemini-generated riddles tailored to a category, difficulty, or custom topic |
+| Answer evaluation | Normalized matching, accepted alternatives, and AI-assisted semantic evaluation where available |
+| Learning | Three progressive hint levels, post-answer explanations, and a contextual AI companion |
+| Progression | Scores, streaks, timed challenges, game history, achievements, and personalised recommendations |
+| Leaderboard | Daily, weekly, monthly, and all-time rankings |
+| Accounts | Registration, JWT-based authentication, and profile editing |
+| Administration | Role-restricted dashboard, riddle management, and user management |
 
-## 🛠️ Tech Stack
+Guest practice uses a limited sample collection; guest scores are not saved. AI challenges and persistent progress require an account. AI requests can fall back to database-backed or deterministic responses when the provider is unavailable.
 
-- **Frontend**: React 18, Vite, React Router DOM, Custom CSS (zero external UI/CSS frameworks)
-- **Backend**: Node.js, Express, Mongoose, JWT (`jsonwebtoken`), `bcryptjs`, `@google/genai`
-- **Database**: MongoDB (Mongoose ODM)
-- **AI Model**: Google Gemini (`gemini-2.5-flash` or configurable via environment)
+## Current release
 
----
+The live application runs **Version 3 with the four-phase UI refresh**:
 
-## 🚀 Getting Started
+- A responsive landing page with a sample riddle, game-mode navigation and a distinct visual identity.
+- A redesigned game setup, play interface, progressive hints, results, and answer recap.
+- Player dashboard, profiles, leaderboard, authentication, achievements and administration views.
+- Route-level lazy loading, accessible focus states, keyboard navigation, metadata, and loading/error states.
 
-### 1. Environment Configuration
+An additional editorial, minimalist redesign is available on the [`redesign/prahelika-minimal` branch](https://github.com/sharan4sid/RIDDLEBOT/tree/redesign/prahelika-minimal). It introduces paper-inspired typography, a forest-green palette, Light/Dark/System appearance preferences, and a combined profile and player dashboard. **This branch is a preview; it has not been published to the live site.**
 
-In `server/.env`:
-```env
+## Technology stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React 18, React Router DOM, Vite, JavaScript, custom CSS |
+| Backend | Node.js, Express, REST API |
+| Database | MongoDB, Mongoose |
+| AI | Google Gemini via the official `@google/genai` SDK |
+| Authentication | JSON Web Tokens, bcryptjs, express-validator |
+| Hosting | Vercel (frontend), Render (backend), MongoDB Atlas (database) |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U["Player / Administrator"] --> C["React + Vite client"]
+    C -->|"HTTPS / JSON / JWT"| A["Express REST API"]
+    A --> M["MongoDB / Mongoose"]
+    A --> S["AI service"]
+    S --> G["Google Gemini"]
+    S -->|"Fallback"| M
+```
+
+The client handles navigation and gameplay presentation. The Express server exposes authentication, riddle, game, user, achievement, leaderboard, admin and AI endpoints. MongoDB stores users, riddles, game results and achievement records. The AI service handles generation, semantic evaluation, hints, explanations and recommendations, with structured-output validation and fallback paths.
+
+## Run locally
+
+### Prerequisites
+
+- Node.js 20 or newer and npm (use a current supported LTS release).
+- A local MongoDB instance or separate MongoDB Atlas **development** database.
+- A Google Gemini API key (optional for database-backed operation).
+
+### 1. Clone the project
+
+```bash
+git clone https://github.com/sharan4sid/RIDDLEBOT.git
+cd RIDDLEBOT
+```
+
+### 2. Configure and start the API
+
+Create `server/.env` from `server/.env.example`:
+
+```dotenv
 PORT=5000
 MONGODB_URI=mongodb://localhost:27017/prahelika
-JWT_SECRET=your_jwt_secret_key_change_in_production
+JWT_SECRET=replace_with_a_long_random_secret
 JWT_EXPIRES_IN=7d
-
-# Google Gemini API Configuration
-GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_API_KEY=
 GEMINI_MODEL=gemini-2.5-flash
 ```
 
-> **Note**: If `GEMINI_API_KEY` is omitted or empty, the entire application gracefully falls back to the local MongoDB riddle database without interruption.
-
-### 2. Backend Setup & Seeding
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | Express server port |
+| `MONGODB_URI` | MongoDB connection URI |
+| `JWT_SECRET` | Secret used to sign authentication tokens |
+| `JWT_EXPIRES_IN` | Token lifetime |
+| `GEMINI_API_KEY` | Optional provider key; keep server-side |
+| `GEMINI_MODEL` | Configurable Gemini model |
 
 ```bash
 cd server
-npm install
-npm run seed     # Seeds 24+ classic riddles, achievements, and admin account
-npm test         # Executes automated AI service test suite
-npm run dev      # Starts Express backend on http://localhost:5000
+npm ci
+npm test
+npm run dev
 ```
 
-### 3. Frontend Setup
+To populate an **empty development database**, run `npm run seed` in the server directory. The seed script replaces the riddle and achievement collections and can create a default admin account. Never run it against production data; replace any seeded admin credentials before exposing the service.
+
+### 3. Start the client
+
+In `client/src/api/api.js`, change the local copy of `API_BASE` to `'/api'` for local development. This uses the Vite proxy to reach `http://localhost:5000`. The repository currently points to the deployed Render API by default; avoid submitting test data to production unintentionally.
+
+In a second terminal:
 
 ```bash
 cd client
-npm install
-npm run dev      # Starts Vite React frontend on http://localhost:5173
+npm ci
+npm run dev
 ```
 
----
+Open `http://localhost:5173`. The local API health endpoint is `http://localhost:5000/api/health`.
 
-## 🧪 Testing
+## REST API overview
 
-Execute automated unit and integration tests for the AI service:
+All routes are prefixed with `/api`. Protected endpoints require an `Authorization: Bearer <JWT>` header.
+
+| Module | Route prefix | Responsibility |
+| --- | --- | --- |
+| Health | `/health` | Service liveness |
+| Authentication | `/auth` | Register, login, current user |
+| Riddles | `/riddles` | Browse and check classic riddles |
+| Games | `/games` | Store gameplay results |
+| Users | `/users` | Profile, statistics, recent games |
+| Leaderboard | `/leaderboard` | Rankings by period |
+| Achievements | `/achievements` | Achievement progress |
+| AI | `/ai` | Generate, evaluate, hint, explain, chat, personalise |
+| Admin | `/admin` | Role-restricted management |
+
+The password-recovery endpoint is currently a placeholder; a production email/reset-token workflow is still to be implemented.
+
+## Security and reliability
+
+- Passwords are hashed with bcrypt and protected routes use JWT verification.
+- Administrator functions are protected by authentication and role middleware.
+- AI routes use request rate limiting; the service validates structured output, sanitises custom topics, applies timeouts, and provides fallback responses.
+- The AI companion includes guardrails intended to reduce solution leakage. These are not a guarantee against prompt injection.
+- Database and Gemini credentials belong in server environment variables, not the browser bundle or repository.
+
+Before a wider production rollout, prioritise restricted CORS origins, review token storage and score validation, implement password recovery, remove default seed credentials, and audit dependencies. AI rate limiting is currently in-memory and would need shared storage for multiple server instances.
+
+## Testing and deployment
+
 ```bash
+# AI service tests (from repository root)
 cd server
 npm test
+
+# Frontend production build (from repository root)
+cd ../client
+npm run build
 ```
-Verifies answer normalization, schema validation, prompt sanitization, progressive hints, semantic evaluation, chat guardrails, personalized recommendation, and scoring formulas.
+
+The server test suite covers answer normalization, riddle structure validation, hint progression, fallback evaluation, companion responses, recommendations and scoring. Browser smoke tests of the live UI and preview have covered guest play, hinted answers, results, leaderboard and protected navigation. Signed-in preview profile testing remains outstanding.
+
+The Vercel project builds the `client/` directory (`npm run build`, output `dist/`). `client/vercel.json` rewrites deep links to the React application.
+
+The Render service starts the `server/` directory with `npm start`, using the configured environment variables and MongoDB Atlas. Use `/api/health` for a liveness check.
+
+## Repository structure
+
+```text
+RIDDLEBOT/
+├── client/
+│   ├── public/           # Brand assets
+│   ├── src/
+│   │   ├── api/          # REST API client
+│   │   ├── components/   # Shared navigation and route protection
+│   │   ├── context/      # Authentication state
+│   │   └── pages/        # Game, home, leaderboard, account and admin
+│   └── vercel.json
+├── server/
+│   ├── config/           # Database connection
+│   ├── middleware/       # Authentication, roles and AI rate limiting
+│   ├── models/           # Mongoose schemas
+│   ├── routes/           # REST endpoints
+│   ├── seeds/            # Development data
+│   ├── services/         # Gemini integration and fallback logic
+│   ├── tests/            # AI service tests
+│   └── utils/            # Scoring logic
+└── v1-archive/           # Earlier standalone implementation
+```
+
+## Author
+
+**Siddharth Sharan** — Computer Science and Engineering student.
+
+[GitHub: sharan4sid](https://github.com/sharan4sid)
