@@ -1,7 +1,8 @@
 // client/src/pages/Admin/AdminDashboard.jsx
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { api } from '../../api/api';
+import '../Dashboard/Dashboard.css';
 import './Admin.css';
 
 export function AdminDashboard() {
@@ -17,6 +18,7 @@ export function AdminDashboard() {
   const [riddleCategoryFilter, setRiddleCategoryFilter] = useState('');
   const [riddlesLoading, setRiddlesLoading] = useState(false);
   const [showRiddleModal, setShowRiddleModal] = useState(false);
+  const dialogRef = useRef(null);
   const [editingRiddle, setEditingRiddle] = useState(null);
   const [riddleForm, setRiddleForm] = useState({
     question: '', answer: '', category: 'General Knowledge', difficulty: 'Easy', hint: ''
@@ -26,6 +28,25 @@ export function AdminDashboard() {
   const [users, setUsers] = useState([]);
   const [usersLoading, setUsersLoading] = useState(false);
   const [userSearch, setUserSearch] = useState('');
+
+  useEffect(()=>{
+    if(!showRiddleModal||!dialogRef.current)return;
+    const previous=document.activeElement,dialog=dialogRef.current;
+    const selectors='button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]';
+    const focusables=()=>Array.from(dialog.querySelectorAll(selectors));
+    focusables()[0]?.focus();
+    const onKey=(event)=>{
+      if(event.key==='Escape'){event.preventDefault();setShowRiddleModal(false);return;}
+      if(event.key!=='Tab')return;
+      const elements=focusables(),first=elements[0],last=elements[elements.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+    };
+    dialog.addEventListener('keydown',onKey);
+    return()=>{dialog.removeEventListener('keydown',onKey);if(previous?.isConnected)previous.focus();};
+  },[showRiddleModal]);
+
+
 
   useEffect(() => {
     if (activeTab === 'stats') loadStats();
@@ -339,7 +360,7 @@ export function AdminDashboard() {
       {/* RIDDLE MODAL */}
       {showRiddleModal && (
         <div className="modal-overlay">
-          <div className="modal-card" role="dialog" aria-modal="true" aria-labelledby="riddle-modal-title">
+          <div className="modal-card" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="riddle-modal-title">
             <h2 id="riddle-modal-title" style={{ marginBottom: '20px', color: 'var(--text-primary)' }}>
               {editingRiddle ? 'Edit Riddle' : 'Add New Riddle'}
             </h2>

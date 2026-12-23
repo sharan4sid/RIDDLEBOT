@@ -52,7 +52,7 @@ export function Register() {
     <form onSubmit={handleSubmit}><div className="form-group"><label htmlFor="name">Full name</label><input id="name" type="text" value={name} onChange={e=>setName(e.target.value)} placeholder="Your name" autoComplete="name" required/></div><div className="form-group"><label htmlFor="email">Email address</label><input id="email" type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com" required/></div>
     <PasswordField id="password" label="Password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" describedBy="password-help" placeholder="At least 6 characters" minLength={6}/>
     <p className="form-helper" id="password-help">Use at least 6 characters. A longer, unique password is safer.</p>
-    <PasswordField id="confirmPassword" label="Confirm password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password" describedBy={mismatch?'password-mismatch':undefined} placeholder="Repeat your password" minLength={6}/>
+    <PasswordField id="confirmPassword" label="Confirm password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password" describedBy={mismatch?'password-mismatch':undefined} invalid={mismatch} placeholder="Repeat your password" minLength={6}/>
     {mismatch&&<p className="auth-inline-error" id="password-mismatch" role="status">Passwords don't match yet.</p>}
     {error&&<div role="alert" className="auth-feedback auth-error">{error}</div>}
     <button type="submit" className="btn auth-submit" disabled={loading||mismatch}>{loading?'Creating account…':'Create account'} <span aria-hidden="true">→</span></button></form>

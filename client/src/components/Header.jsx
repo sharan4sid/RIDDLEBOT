@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Header.css';
@@ -19,10 +19,11 @@ export function Header() {
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const menuToggleRef = useRef(null);
   useEffect(() => { setOpen(false); }, [location.pathname]);
   useEffect(() => {
     if (!open) return;
-    const onKey = (event) => { if (event.key === 'Escape') setOpen(false); };
+    const onKey = (event) => { if (event.key === 'Escape') { setOpen(false); menuToggleRef.current?.focus(); } };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
@@ -41,7 +42,7 @@ export function Header() {
           <BrandMark />
           <span className="brand-name">prahelikā<span className="brand-dot">.</span></span>
         </Link>
-        <button className="mobile-nav-toggle" type="button" aria-expanded={open} aria-controls="site-navigation"
+        <button className="mobile-nav-toggle" ref={menuToggleRef} type="button" aria-expanded={open} aria-controls="site-navigation"
           onClick={() => setOpen(!open)}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}

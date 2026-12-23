@@ -234,3 +234,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     .btn:hover { transform: none; }
 }
+
+/* Phase 4: route loading, focus and narrow-screen guardrails. */
+.skip-link{position:fixed;top:10px;left:12px;z-index:200;background:var(--accent-solid);color:#fff;font-weight:700;padding:12px 17px;border-radius:9px;text-decoration:none;transform:translateY(-150%)}
+.skip-link:focus{transform:translateY(0)}
+main:focus{outline:none}
+.route-status{padding-top:64px;padding-bottom:64px;text-align:center;max-width:700px}.route-status h1{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.035em;line-height:1.2;margin:9px 0}.route-status p{color:var(--text-secondary);margin-bottom:18px}.route-status .route-kicker{color:var(--gold);font-size:11px;font-weight:750;letter-spacing:.14em;margin-bottom:7px}.route-loading-mark,.route-empty-mark{display:grid;place-items:center;width:65px;height:65px;margin:0 auto 20px;border:1px solid #685381;background:#261f38;border-radius:17px;color:var(--gold);font-size:40px;font-family:Georgia,serif}.route-loading-mark{animation:route-pulse 1.2s ease-in-out infinite alternate}.route-skeleton{height:7px;border-radius:8px;max-width:200px;margin:18px auto 0;background:linear-gradient(90deg,#28243b,var(--accent),#28243b);background-size:200% 100%;animation:route-pulse 1.2s ease-in-out infinite alternate}.route-link{display:inline-block;color:var(--accent);font-weight:600;text-decoration:none;margin:0 12px}.table-scroll{max-width:100%;overflow-x:auto}.badge{display:inline-block}.badge-easy{color:#9ce3b5;background:#243b2d}.badge-medium{color:#f4c67c;background:#3a2e20}.badge-hard{color:#ffaaaa;background:#3d292e}.badge-expert{color:#c7b6ff;background:#332743}.feedback-correct{color:#9ce3b5}.feedback-incorrect{color:#ffaaaa}.feedback-warning{color:#f4c67c}
+@keyframes route-pulse{from{opacity:.55}to{opacity:1}}
+@media(max-width:600px){.route-status{padding-top:42px;padding-bottom:42px}.route-status .btn{min-height:44px}.table-scroll{overscroll-behavior-x:contain}.data-table th,.data-table td{padding:11px 10px}}
