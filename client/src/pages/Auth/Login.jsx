@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { AuthLayout, PasswordField } from './AuthLayout';
 import './Auth.css';
 
 export function Login() {
@@ -37,58 +38,10 @@ export function Login() {
     }
   }
 
-  return (
-    <div class="container">
-      <div class="auth-container">
-        <div class="auth-header">
-          <h2>Welcome Back</h2>
-          <p>Sign in to your prahelikā account</p>
-        </div>
-
-        <form onSubmit={handleSubmit}>
-          <div class="form-group">
-            <label htmlFor="email">Email Address</label>
-            <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              required
-              autoFocus
-            />
-          </div>
-
-          <div class="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-            />
-          </div>
-
-          {error && <div class="feedback-msg feedback-incorrect">{error}</div>}
-
-          <button type="submit" class="btn" style={{ width: '100%', marginTop: '16px' }} disabled={loading}>
-            {loading ? 'Signing In...' : 'Sign In'}
-          </button>
-        </form>
-
-        <div class="auth-footer">
-          <p>
-            Don't have an account? <Link to="/register">Sign Up</Link>
-          </p>
-          <p style={{ marginTop: '8px' }}>
-            <Link to="/forgot-password" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-              Forgot password?
-            </Link>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
+  return <AuthLayout eyebrow="WELCOME BACK" title="Sign in to play." subtitle="Pick up where your curiosity left off." footer={<><p>New to Prahelikā? <Link to="/register">Create an account</Link></p><p><Link to="/forgot-password">Forgot your password?</Link></p></>}>
+    <form onSubmit={handleSubmit}><div className="form-group"><label htmlFor="email">Email address</label><input id="email" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" required/></div>
+    <PasswordField id="password" label="Password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password" placeholder="Enter your password"/>
+    {error&&<div role="alert" className="auth-feedback auth-error">{error}</div>}
+    <button type="submit" className="btn auth-submit" disabled={loading}>{loading?'Signing in…':'Sign in'} <span aria-hidden="true">→</span></button></form>
+  </AuthLayout>;
 }

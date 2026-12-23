@@ -35,8 +35,8 @@
 }
 
 .admin-nav-btn.active {
-    background: var(--accent);
-    color: var(--text-primary);
+    background: var(--accent-solid);
+    color: #fff;
     border-color: var(--accent);
 }
 
@@ -63,3 +63,5 @@
     max-height: 90vh;
     overflow-y: auto;
 }
+
+.container.admin-shell{max-width:1160px;padding-bottom:45px}.admin-kicker{color:var(--gold);font-size:11px;font-weight:750;letter-spacing:.14em;margin-bottom:8px}.admin-header h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.12;letter-spacing:-.045em}.admin-header h1 span{color:var(--accent)}.admin-nav{flex-wrap:wrap;gap:8px}.admin-nav-btn{min-height:44px;font:inherit;font-size:13px;font-weight:650}.admin-filters{display:flex;align-items:center;gap:9px;flex:1;flex-wrap:wrap}.admin-filters select{max-width:190px;min-height:44px;font-size:13px}.admin-filters input{min-height:44px}.admin-user-search{max-width:360px;margin-bottom:12px}.admin-shell .table-scroll{max-width:100%;overflow-x:auto}.admin-shell .table-scroll table{min-width:520px}.admin-shell .data-table td{vertical-align:middle}.admin-shell .data-table .btn{min-height:32px;margin:3px 3px 3px 0;white-space:nowrap}.modal-card{border-radius:18px}.admin-shell .dashboard-section{margin-bottom:18px}@media(max-width:600px){.admin-header{margin-top:25px}.admin-nav-btn{padding:9px 12px}.admin-filters input,.admin-filters select{max-width:100%;flex:1 1 160px}.modal-card{padding:20px;max-height:85dvh}.admin-shell .dashboard-section{padding:15px}}

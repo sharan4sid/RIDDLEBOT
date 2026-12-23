@@ -25,6 +25,7 @@ export function AdminDashboard() {
   // Users State
   const [users, setUsers] = useState([]);
   const [usersLoading, setUsersLoading] = useState(false);
+  const [userSearch, setUserSearch] = useState('');
 
   useEffect(() => {
     if (activeTab === 'stats') loadStats();
@@ -110,6 +111,7 @@ export function AdminDashboard() {
   }
 
   async function handleToggleUserActive(userId, currentStatus) {
+    if (!window.confirm(currentStatus ? 'Disable this account?' : 'Enable this account?')) return;
     try {
       await api.updateUserRoleOrStatus(userId, { isActive: !currentStatus });
       loadUsers();
@@ -120,6 +122,7 @@ export function AdminDashboard() {
 
   async function handleToggleUserRole(userId, currentRole) {
     const newRole = currentRole === 'admin' ? 'user' : 'admin';
+    if (!window.confirm('Change this account’s role to ' + newRole + '?')) return;
     try {
       await api.updateUserRoleOrStatus(userId, { role: newRole });
       loadUsers();
@@ -129,33 +132,34 @@ export function AdminDashboard() {
   }
 
   return (
-    <div class="container">
-      <div class="admin-header">
+    <div className="container admin-shell">
+      <div className="admin-header">
         <div>
-          <h1>🛡️ Admin Dashboard</h1>
+          <p className="admin-kicker">PLATFORM MANAGEMENT</p>
+          <h1>Admin workspace<span>.</span></h1>
           <p style={{ color: 'var(--text-secondary)' }}>Manage riddles, users, and platform analytics.</p>
         </div>
       </div>
 
       {/* Admin Nav Tabs */}
-      <div class="admin-nav">
+      <div className="admin-nav">
         <button 
-          class={`admin-nav-btn ${activeTab === 'stats' ? 'active' : ''}`}
+          className={`admin-nav-btn ${activeTab === 'stats' ? 'active' : ''}`}
           onClick={() => setActiveTab('stats')}
         >
-          📊 Statistics
+          Statistics
         </button>
         <button 
-          class={`admin-nav-btn ${activeTab === 'riddles' ? 'active' : ''}`}
+          className={`admin-nav-btn ${activeTab === 'riddles' ? 'active' : ''}`}
           onClick={() => setActiveTab('riddles')}
         >
-          🧩 Riddle Management
+          Riddle management
         </button>
         <button 
-          class={`admin-nav-btn ${activeTab === 'users' ? 'active' : ''}`}
+          className={`admin-nav-btn ${activeTab === 'users' ? 'active' : ''}`}
           onClick={() => setActiveTab('users')}
         >
-          👥 User Management
+          User management
         </button>
       </div>
 
@@ -166,27 +170,27 @@ export function AdminDashboard() {
             <div>Loading statistics...</div>
           ) : (
             <>
-              <div class="stats-grid">
-                <div class="stat-card">
-                  <div class="stat-icon">👥</div>
-                  <div class="stat-value">{stats?.totalUsers || 0}</div>
-                  <div class="stat-label">Total Users</div>
+              <div className="stats-grid">
+                <div className="stat-card">
+                  <div className="stat-icon">👥</div>
+                  <div className="stat-value">{stats?.totalUsers || 0}</div>
+                  <div className="stat-label">Total Users</div>
                 </div>
-                <div class="stat-card">
-                  <div class="stat-icon">🧩</div>
-                  <div class="stat-value">{stats?.totalRiddles || 0}</div>
-                  <div class="stat-label">Total Riddles</div>
+                <div className="stat-card">
+                  <div className="stat-icon">🧩</div>
+                  <div className="stat-value">{stats?.totalRiddles || 0}</div>
+                  <div className="stat-label">Total Riddles</div>
                 </div>
-                <div class="stat-card">
-                  <div class="stat-icon">🎮</div>
-                  <div class="stat-value">{stats?.totalGames || 0}</div>
-                  <div class="stat-label">Games Played</div>
+                <div className="stat-card">
+                  <div className="stat-icon">🎮</div>
+                  <div className="stat-value">{stats?.totalGames || 0}</div>
+                  <div className="stat-label">Games Played</div>
                 </div>
               </div>
 
-              <div class="dashboard-section" style={{ marginTop: '24px' }}>
+              <div className="dashboard-section" style={{ marginTop: '24px' }}>
                 <h2>🔥 Popular Categories</h2>
-                <table class="data-table">
+                <div className="table-scroll"><table className="data-table">
                   <thead>
                     <tr>
                       <th>Category</th>
@@ -201,7 +205,7 @@ export function AdminDashboard() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               </div>
             </>
           )}
@@ -210,21 +214,22 @@ export function AdminDashboard() {
 
       {/* 2. RIDDLE MANAGEMENT TAB */}
       {activeTab === 'riddles' && (
-        <div class="dashboard-section">
+        <div className="dashboard-section">
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px', gap: '16px', flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', gap: '12px', flex: 1 }}>
+            <div className="admin-filters">
               <input
                 type="text"
-                placeholder="Search riddles or answers..."
+                placeholder="Search riddles or answers…"
+                aria-label="Search riddles"
                 value={riddleSearch}
                 onChange={e => setRiddleSearch(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && loadRiddles()}
                 style={{ maxWidth: '300px' }}
               />
-              <button class="btn btn-secondary" onClick={loadRiddles}>Search</button>
+              <select aria-label="Filter riddle category" value={riddleCategoryFilter} onChange={e=>setRiddleCategoryFilter(e.target.value)}><option value="">All categories</option>{['General Knowledge','Logic','Programming','Cybersecurity','Science','Nature','History','Animals','Technology','Mathematics','Wordplay'].map(category=><option key={category} value={category}>{category}</option>)}</select><button className="btn btn-secondary" onClick={loadRiddles}>Search</button>
             </div>
 
-            <button class="btn" onClick={() => {
+            <button className="btn" onClick={() => {
               setEditingRiddle(null);
               setRiddleForm({ question: '', answer: '', category: 'General Knowledge', difficulty: 'Easy', hint: '' });
               setShowRiddleModal(true);
@@ -236,7 +241,7 @@ export function AdminDashboard() {
           {riddlesLoading ? (
             <div>Loading riddles...</div>
           ) : (
-            <table class="data-table">
+            <div className="table-scroll"><table className="data-table">
               <thead>
                 <tr>
                   <th>Question</th>
@@ -253,34 +258,34 @@ export function AdminDashboard() {
                     <td><code style={{ color: 'var(--accent)' }}>{riddle.answer}</code></td>
                     <td>{riddle.category}</td>
                     <td>
-                      <span class={`badge badge-${riddle.difficulty.toLowerCase()}`}>
+                      <span className={`badge badge-${riddle.difficulty.toLowerCase()}`}>
                         {riddle.difficulty}
                       </span>
                     </td>
                     <td>
-                      <button class="btn btn-secondary" style={{ padding: '4px 10px', fontSize: '12px', marginRight: '8px' }} onClick={() => openEditRiddle(riddle)}>
+                      <button className="btn btn-secondary" style={{ padding: '4px 10px', fontSize: '12px', marginRight: '8px' }} onClick={() => openEditRiddle(riddle)}>
                         Edit
                       </button>
-                      <button class="btn btn-danger" style={{ padding: '4px 10px', fontSize: '12px' }} onClick={() => handleDeleteRiddle(riddle._id)}>
+                      <button className="btn btn-danger" style={{ padding: '4px 10px', fontSize: '12px' }} onClick={() => handleDeleteRiddle(riddle._id)}>
                         Delete
                       </button>
                     </td>
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </div>
       )}
 
       {/* 3. USER MANAGEMENT TAB */}
       {activeTab === 'users' && (
-        <div class="dashboard-section">
-          <h2>Registered Users</h2>
+        <div className="dashboard-section">
+          <h2>Registered users</h2><input className="admin-user-search" aria-label="Search users" type="text" placeholder="Filter by name or email…" value={userSearch} onChange={e=>setUserSearch(e.target.value)}/>
           {usersLoading ? (
             <div>Loading users...</div>
           ) : (
-            <table class="data-table">
+            <div className="table-scroll"><table className="data-table">
               <thead>
                 <tr>
                   <th>Name</th>
@@ -292,12 +297,12 @@ export function AdminDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {users.map((u) => (
+                {users.filter(u=>!userSearch.trim()||((u.name||'')+' '+(u.email||'')).toLowerCase().includes(userSearch.trim().toLowerCase())).map((u) => (
                   <tr key={u._id}>
                     <td><strong>{u.name}</strong></td>
                     <td>{u.email}</td>
                     <td>
-                      <span class={`badge ${u.role === 'admin' ? 'badge-expert' : 'badge-easy'}`}>
+                      <span className={`badge ${u.role === 'admin' ? 'badge-expert' : 'badge-easy'}`}>
                         {u.role}
                       </span>
                     </td>
@@ -309,14 +314,14 @@ export function AdminDashboard() {
                     <td>{u.totalGamesPlayed}</td>
                     <td>
                       <button 
-                        class="btn btn-secondary" 
+                        className={u.isActive?'btn btn-danger':'btn btn-secondary'}
                         style={{ padding: '4px 10px', fontSize: '12px', marginRight: '8px' }}
                         onClick={() => handleToggleUserActive(u._id, u.isActive)}
                       >
                         {u.isActive ? 'Disable' : 'Enable'}
                       </button>
                       <button 
-                        class="btn btn-secondary" 
+                        className="btn btn-secondary" 
                         style={{ padding: '4px 10px', fontSize: '12px' }}
                         onClick={() => handleToggleUserRole(u._id, u.role)}
                       >
@@ -326,23 +331,23 @@ export function AdminDashboard() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           )}
         </div>
       )}
 
       {/* RIDDLE MODAL */}
       {showRiddleModal && (
-        <div class="modal-overlay">
-          <div class="modal-card">
-            <h2 style={{ marginBottom: '20px', color: 'var(--text-primary)' }}>
+        <div className="modal-overlay">
+          <div className="modal-card" role="dialog" aria-modal="true" aria-labelledby="riddle-modal-title">
+            <h2 id="riddle-modal-title" style={{ marginBottom: '20px', color: 'var(--text-primary)' }}>
               {editingRiddle ? 'Edit Riddle' : 'Add New Riddle'}
             </h2>
 
             <form onSubmit={handleRiddleSubmit}>
-              <div class="form-group">
-                <label>Question</label>
-                <input
+              <div className="form-group">
+                <label htmlFor="riddle-question">Question</label>
+                <input id="riddle-question"
                   type="text"
                   value={riddleForm.question}
                   onChange={e => setRiddleForm({ ...riddleForm, question: e.target.value })}
@@ -350,9 +355,9 @@ export function AdminDashboard() {
                 />
               </div>
 
-              <div class="form-group">
-                <label>Answer (lowercase)</label>
-                <input
+              <div className="form-group">
+                <label htmlFor="riddle-correct-answer">Answer (lowercase)</label>
+                <input id="riddle-correct-answer"
                   type="text"
                   value={riddleForm.answer}
                   onChange={e => setRiddleForm({ ...riddleForm, answer: e.target.value })}
@@ -360,9 +365,9 @@ export function AdminDashboard() {
                 />
               </div>
 
-              <div class="form-group">
-                <label>Category</label>
-                <select
+              <div className="form-group">
+                <label htmlFor="riddle-category">Category</label>
+                <select id="riddle-category"
                   value={riddleForm.category}
                   onChange={e => setRiddleForm({ ...riddleForm, category: e.target.value })}
                 >
@@ -380,9 +385,9 @@ export function AdminDashboard() {
                 </select>
               </div>
 
-              <div class="form-group">
-                <label>Difficulty</label>
-                <select
+              <div className="form-group">
+                <label htmlFor="riddle-difficulty">Difficulty</label>
+                <select id="riddle-difficulty"
                   value={riddleForm.difficulty}
                   onChange={e => setRiddleForm({ ...riddleForm, difficulty: e.target.value })}
                 >
@@ -393,9 +398,9 @@ export function AdminDashboard() {
                 </select>
               </div>
 
-              <div class="form-group">
-                <label>Hint</label>
-                <input
+              <div className="form-group">
+                <label htmlFor="riddle-hint">Hint</label>
+                <input id="riddle-hint"
                   type="text"
                   value={riddleForm.hint}
                   onChange={e => setRiddleForm({ ...riddleForm, hint: e.target.value })}
@@ -404,10 +409,10 @@ export function AdminDashboard() {
               </div>
 
               <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '24px' }}>
-                <button type="button" class="btn btn-secondary" onClick={() => setShowRiddleModal(false)}>
+                <button type="button" className="btn btn-secondary" onClick={() => setShowRiddleModal(false)}>
                   Cancel
                 </button>
-                <button type="submit" class="btn">
+                <button type="submit" className="btn">
                   Save Riddle
                 </button>
               </div>

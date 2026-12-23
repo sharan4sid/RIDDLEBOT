@@ -1,6 +1,7 @@
 // client/src/pages/Profile/Profile.jsx
 
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../api/api';
 import './Profile.css';
@@ -29,45 +30,7 @@ export function Profile() {
     }
   }
 
-  const initial = user?.name ? user.name.charAt(0).toUpperCase() : 'U';
-
-  return (
-    <div class="container">
-      <div class="profile-card">
-        <div class="profile-avatar">{initial}</div>
-        <h2>{user?.name}</h2>
-        <p>{user?.email} • Member since {new Date(user?.createdAt || Date.now()).toLocaleDateString()}</p>
-
-        <form onSubmit={handleUpdate}>
-          <div class="form-group">
-            <label htmlFor="name">Full Name</label>
-            <input
-              id="name"
-              type="text"
-              value={name}
-              onChange={e => setName(e.target.value)}
-              required
-            />
-          </div>
-
-          <div class="form-group">
-            <label>Email Address</label>
-            <input
-              type="email"
-              value={user?.email || ''}
-              disabled
-              style={{ opacity: 0.7, cursor: 'not-allowed' }}
-            />
-          </div>
-
-          {message && <div class="feedback-msg feedback-correct">{message}</div>}
-          {error && <div class="feedback-msg feedback-incorrect">{error}</div>}
-
-          <button type="submit" class="btn" style={{ width: '100%', marginTop: '16px' }} disabled={loading}>
-            {loading ? 'Saving...' : 'Update Profile'}
-          </button>
-        </form>
-      </div>
-    </div>
-  );
+  const initial=user?.name ? user.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase() : 'U';
+  const memberSince = user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : null;
+  return <div className="container profile-shell"><header className="profile-heading"><p className="profile-kicker">YOUR ACCOUNT</p><h1>Make it yours<span>.</span></h1><p>Manage how your name appears on Prahelikā.</p></header><div className="profile-grid"><aside className="profile-identity"><div className="profile-avatar">{initial}</div><h2>{user?.name}</h2><p>{user?.email}</p>{memberSince&&<span className="profile-meta">Member since {memberSince}</span>}<Link to="/dashboard" className="btn btn-secondary">Player dashboard →</Link></aside><section className="profile-card"><p className="profile-kicker">PERSONAL DETAILS</p><h2>Profile settings</h2><p>Update the name displayed on your profile and leaderboard.</p><form onSubmit={handleUpdate}><div className="form-group"><label htmlFor="name">Full name</label><input id="name" type="text" value={name} onChange={e=>setName(e.target.value)} autoComplete="name" required/></div><div className="form-group"><label htmlFor="profile-email">Email address</label><input id="profile-email" type="email" value={user?.email||''} readOnly aria-describedby="email-note"/><small id="email-note">Your account email is read-only here.</small></div>{message&&<div role="status" className="auth-feedback auth-success">{message}</div>}{error&&<div role="alert" className="auth-feedback auth-error">{error}</div>}<button type="submit" className="btn" disabled={loading||!name.trim()||name===user?.name}>{loading?'Saving…':'Save changes'} <span aria-hidden="true">→</span></button></form></section></div></div>;
 }
